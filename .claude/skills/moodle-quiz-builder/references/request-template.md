@@ -110,3 +110,4 @@ Write the files to <folder>. No commentary inside the XML.
 | 10 | Week tags per topic | from the outline |
 | 11 | Subject conventions (notation, units, rounding, standards, platform assumptions) | ask |
 | 12 | Where to write the course folder and the XML | `courses/<course-id>/output` in the current project |
+| 13 | Course materials the questions must follow (slides, lecture notes, lab sheets) | none; if given, read them with `qb extract` and take the terms and notation from them |

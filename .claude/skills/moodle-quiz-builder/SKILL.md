@@ -9,7 +9,8 @@ Questions are Python data in one module per topic. Each module computes and asse
 arithmetic, gcc, python3, a pseudocode interpreter, or the flowchart model. `qb build` writes the Moodle XML
 files and then checks every file in the output folder against the course rules in `course.toml`.
 
-`qb` means `<this skill's folder>/scripts/qb`. It works from any folder, so call it by its full path.
+`qb` means `<this skill's folder>/scripts/qb`. It works from any folder, so call it by its full path. In this
+skill's own repository, `./qb` at the repository root is the same command.
 
 ## Setup (each session, only what the course needs)
 
@@ -18,9 +19,13 @@ bash <skill>/scripts/setup_tools.sh c images    # c: gcc for C questions; cpp: g
 <skill>/scripts/qb doctor                       # shows what is available
 ```
 
-Python 3.11+ is required (for tomllib). Python questions use the same python3. Courses without code or images
-need nothing else. The tools live in `~/.cache/qgen` (override with `QGEN_TOOLS`; set `QGEN_CC` to use
-another C compiler).
+Python 3.11+ is required (for tomllib); `QB_PYTHON=python3.12` picks another interpreter. Python questions use
+the same Python. Courses without code or images need nothing else. The tools live in `~/.cache/qgen`
+(override with `QGEN_TOOLS`; `QGEN_CC` / `QGEN_CXX` select other GNU compilers). `setup_tools.sh` uses the
+system's tools when they are installed and otherwise unpacks Debian packages (Debian/Ubuntu, x86_64). When it
+cannot, it prints the install commands for the user's system: show them to the user. Answer keys depend on
+gcc's messages, so Apple's `gcc` (really clang) is skipped; on macOS the user needs `brew install gcc`. On
+Windows, run everything in WSL.
 
 ## Layout
 
@@ -30,13 +35,14 @@ another C compiler).
 | `<course>/COURSE.md` | the teacher's decisions for this course: audience, notation, topic limits, blueprint, decision log, status. **Read it before touching a course.** |
 | `<course>/topics/<file>.py` | one module per topic: `QUESTIONS = [...]` built with `qbank.core`, answer keys asserted |
 | `<course>/<out>/` | generated XML (`<file>_<type>.xml`) and `images/` (PNG + SVG of every image) |
-| `qbank/` | engine: `core` (builders, XML), `cloze`, `checks`, `build`, `config`, `runners/{c,cpp,python}`, `pseudo`, `flow`, `preview`, `sheet` |
+| `qbank/` | engine: `core` (builders, XML), `cloze`, `checks`, `build`, `config`, `runners/{c,cpp,python}`, `pseudo`, `flow`, `preview`, `sheet`, `materials` (`qb extract`) |
 | `templates/` | `course.toml` (every key, commented), `COURSE.md`, `topics/{concepts,c,cpp,python}.py` |
 | `references/` | `request-template.md` (intake), `writing-questions.md` (quality rules), `moodle-xml.md` (verified Moodle facts), `api.md` (module API) |
 
 Courses live in `courses/<id>/` at the project root:
 - `courses/sample`: the example course (15 questions in 3 topics: number systems without code, C and Python).
-  Between them its modules use every question type, the C and Python runners and a flowchart image. Read them before writing a new topic, and build it to check a setup (`qb build courses/sample --all`).
+  Between them its modules use every question type, the C and Python runners and a flowchart image. Read
+  them before writing a new topic, and build it to check a setup (`qb build courses/sample --all`).
 - Any other folder in `courses/` is one of the user's own courses: read its COURSE.md first. These folders are
   git-ignored, so they never reach the published repository.
 
@@ -44,7 +50,9 @@ Courses live in `courses/<id>/` at the project root:
 
 1. **Intake.** Get the facts in `references/request-template.md`: the outline, the topics in order, the
    language, whether there is programming (language and Jobe), images, and the conventions. Ask everything
-   that is missing in one round, and propose defaults.
+   that is missing in one round, and propose defaults. When the teacher gives course materials (slides,
+   lecture notes, lab sheets), run `qb extract <files> --out <course>/materials-text` and take the outcomes,
+   terms, notation and examples from them; open the files themselves where a table or picture matters.
 2. **Blueprint.** For each topic, give the learning outcomes, the terminology, the types, the counts per type
    and per difficulty code, and the file names. Justify the counts. **Wait for approval.**
 3. **Scaffold.** Run `qb new <course> --name "..." [--coding c|python]`, edit `course.toml`, then fill in
@@ -65,13 +73,14 @@ Courses live in `courses/<id>/` at the project root:
 
 ```bash
 qb new <course_dir> --name "Course name" [--id short-id] [--coding c,python]
-qb add-topic <course_dir> <Prefix> [--file file_name] [--week week03] [--out output] [--kind concepts|c|python]
+qb add-topic <course_dir> <Prefix> [--file file_name] [--week week03] [--out output] [--kind concepts|c|cpp|python]
 qb build <course_dir> <topic>... | --all [--out <scratch_dir>]   # verify, write, check (exit 1 on problems)
 qb check <course_dir> [xml files or folders]                    # checks only (default: every topic's folder)
 qb stats <course_dir>                                            # counts per topic, code, terminology, type
 qb bundle <course_dir> [--out file.xml] [--only 'Name_*' ...]    # one import file (all, or the named questions)
 qb preview <file.xml>...                                         # text dump for the content review
 qb sheet <images_dir> <out.png> [name_prefix...]                 # contact sheet of images (view it with Read)
+qb extract <file>... [--out <dir>]                               # text of .pptx/.docx/.pdf/.txt/.md materials
 qb doctor
 ```
 
@@ -92,6 +101,24 @@ line. A build also deletes that topic's stale XML files: names from an older pla
 - Teacher decisions belong in COURSE.md. Never change an approved decision without asking.
 - After any change to `qbank/`, rebuild the existing courses (at least `courses/sample`) into a scratch folder
   with `--out`. Confirm the output is byte-identical (`sha256sum`), unless the change is meant to alter it.
+
+## Graded exams
+
+- Build each exam in its own course folder (`qb new courses/<id>-midterm ...`) with its own `category`, so it
+  stays out of the practice pool. Set `penalty` and the marks per code (`[marks]`) in its course.toml; each
+  cloze blank is worth 1.
+- CodeRunner: `all_or_nothing=False` with a `mark` on each test gives partial credit. Say in the question that
+  code which does not compile scores 0. Keep the task small (few variables, short code, plain output) and
+  show the expected output with a sample run rather than describing it at length.
+- Never reuse a practice question. Compare each exam question with the course's banks (read the code, not
+  only the wording), and read every question for clues that give away another question's answer.
+- A makeup exam mirrors the given exam question by question, one step more demanding. If the teacher can
+  export the exam as given from Moodle, mirror that file, not the full built set.
+
+## Related skill
+
+`moodle-xml-to-pdf` turns any Moodle XML file (a `qb bundle`, or an export from Moodle) into a printable exam
+paper, with or without an answer key, as PDF or Word.
 
 ## Moodle facts that shape the questions (details: references/moodle-xml.md)
 

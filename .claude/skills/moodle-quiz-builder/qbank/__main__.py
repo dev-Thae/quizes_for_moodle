@@ -8,6 +8,7 @@
   qb bundle COURSE_DIR [--out FILE] [--only PATTERN ...]
   qb preview FILE.xml ...
   qb sheet IMAGES_DIR OUT.png [NAME_PREFIX ...]
+  qb extract MATERIAL_FILE ... [--out DIR]
   qb doctor
 """
 import argparse
@@ -276,6 +277,11 @@ def cmd_sheet(a):
     sheet.main([a.images, a.out, *a.prefixes])
 
 
+def cmd_extract(a):
+    from . import materials
+    sys.exit(materials.main(a.files, a.out))
+
+
 def cmd_doctor(a):
     bad = False
     for name, ok, detail in tools.doctor():
@@ -337,6 +343,11 @@ def main(argv=None):
     s.add_argument("out")
     s.add_argument("prefixes", nargs="*")
     s.set_defaults(func=cmd_sheet)
+
+    s = sub.add_parser("extract", help="plain text of course materials (.pptx, .docx, .pdf, .txt, .md) for planning questions")
+    s.add_argument("files", nargs="+")
+    s.add_argument("--out", help="write <name>.txt files into this folder instead of printing")
+    s.set_defaults(func=cmd_extract)
 
     s = sub.add_parser("doctor", help="show which external tools are installed")
     s.set_defaults(func=cmd_doctor)

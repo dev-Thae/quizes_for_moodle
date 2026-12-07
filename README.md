@@ -1,94 +1,106 @@
 # Moodle Quiz Builder
 
-A framework for building auto-graded Moodle question banks whose answer keys are **computed, never typed**.
-Questions are written as Python data, one module per topic. Each module proves its own keys before anything
-is written: C snippets are compiled and run with gcc, Python with python3, pseudocode with a built-in
-interpreter, and flowcharts with a flowchart model. `qb build` then writes Moodle XML and checks every file
-against Moodle's import rules and a set of question-quality rules.
+Open this folder with an AI coding agent, say what questions you need, and get Moodle XML that imports without
+errors and grades automatically. Every answer key is **computed, never typed**. C code is compiled and run
+with gcc, Python with python3, and pseudocode and flowcharts with built-in models, all before a file is
+written. Each file is then checked against Moodle's import rules and a set of question-quality rules.
 
-It is packaged as a [Claude Code](https://claude.com/claude-code) skill, so Claude can plan and write a whole
-bank with you, but the engine is plain Python and works on its own.
+The repository holds everything the agent needs: two skills (instructions it follows), the `qb` engine, a
+worked sample course, and setup scripts. It works best with [Claude Code](https://claude.com/claude-code),
+which loads the skills automatically. Other agents read `AGENTS.md`.
 
-## Features
+## Use it
+
+```bash
+git clone <this repository> moodle-quiz-builder
+cd moodle-quiz-builder
+claude                     # or open the folder with your agent
+```
+
+Then ask, for example:
+
+> I teach Introduction to Statistics in English. Make practice questions for weeks 1 to 4: descriptive
+> statistics, probability, the normal distribution and sampling. Here are my slides: week1.pptx, week2.pdf.
+
+> I need a graded C lab exam on loops and functions: 12 questions and one CodeRunner task.
+
+> Turn courses/stats/bundle/stats_all.xml into a printable PDF with an answer key.
+
+The agent asks what is missing in one round (language, practice or graded, programming, how many questions),
+proposes a blueprint and waits for your approval. It then writes and checks one topic at a time, stopping for
+your review after each. At the end you get one import file: in Moodle, go to Question bank → Import, choose
+"Moodle XML format", keep "Get category from file" checked, and upload it. CodeRunner questions need the
+[CodeRunner](https://moodle.org/plugins/qtype_coderunner) plugin and a Jobe server.
+
+In Claude Code you can also start the workflow directly with `/moodle-quiz-builder`.
+
+## What it can make
 
 - Question types: multiple choice, true/false, short answer, numerical, matching, cloze (embedded answers),
   drag and drop into text, select missing words, and CodeRunner (C, C++ and Python).
-- Computed keys: C/C++ via gcc/g++ with the same flags as CodeRunner's Jobe server (plus AddressSanitizer and
-  UBSan for undefined-behavior questions), Python via python3, and a pseudocode interpreter.
-- CodeRunner checks: each reference solution passes every test with both the strict and the Jobe compiler
-  flags, and each deliberately wrong solution you list must fail at least one test.
-- Flowcharts and diagrams: drawn from a model, rendered to PNG and embedded in the XML (the SVG is kept for
-  slides).
-- Checks before import: one correct answer, feedback on every wrong option, a "Learning outcome" in the
+- Programming questions with keys from real compilers: gcc/g++ with the same flags as CodeRunner's Jobe
+  server, plus AddressSanitizer and UBSan for undefined-behavior questions. Each CodeRunner reference
+  solution must pass every test, and each deliberately wrong solution must fail one.
+- Flowcharts and diagrams drawn from a model, embedded as PNG (the SVG is kept for slides).
+- Built-in checks: exactly one correct answer, feedback on every wrong option, a "Learning outcome" in the
   general feedback, hidden difficulty codes (`Topic_K01`, `Topic_T01`, `Topic_M01`), no words that give the
-  difficulty away, Moodle's cloze and matching limits, file size limits, tags and the terminology share.
-- One import file per course, or only the new questions (`qb bundle --only`).
+  difficulty away, Moodle's cloze and matching limits, file size, tags and the share of terminology questions.
+- Graded exams (marks per difficulty code, partial credit for code), and one import file per course or one
+  with only the new questions.
+- Course materials as input: `qb extract` reads .pptx, .docx, .pdf, .txt and .md.
+- Printable versions: any Moodle XML file as a PDF or Word exam paper, with or without an answer key.
 
 ## Requirements
 
-- Python 3.11 or newer (for `tomllib`). Courses without code or images need nothing else.
-- For C or C++ questions: gcc/g++. For images: [resvg](https://github.com/linebender/resvg) and fonts.
-  `setup_tools.sh` uses the system tools if they are installed. Otherwise it unpacks Debian packages into
-  `~/.cache/qgen` without root (written for Debian 13; other releases may need other package names).
+- Python 3.11 or newer. Courses without code or images need nothing else. (`QB_PYTHON=python3.12` selects a
+  different interpreter.)
+- For C or C++ questions: GNU gcc/g++. For images: [resvg](https://github.com/linebender/resvg) and the
+  Liberation Sans and DejaVu Sans fonts. `setup_tools.sh` uses the ones installed on the system, and
+  otherwise unpacks Debian packages into `~/.cache/qgen` without root (Debian/Ubuntu on x86_64). Elsewhere
+  it prints the install commands to use. On macOS, install GNU gcc with `brew install gcc`, because Apple's
+  `gcc` is clang. On Windows, use WSL.
+- For printable PDFs: Chrome/Chromium or WeasyPrint, plus poppler-utils (`pdftoppm`) for the page check.
 
-## Quick start
+## Without an agent
 
 ```bash
-QB=.claude/skills/moodle-quiz-builder/scripts/qb
 bash .claude/skills/moodle-quiz-builder/scripts/setup_tools.sh c images   # only what your course needs
-$QB doctor                                  # shows which tools are available
-$QB build courses/sample --all              # verify, write and check the sample course
-$QB preview courses/sample/output/*.xml     # read the questions as text
-$QB bundle courses/sample                   # one import file: courses/sample/bundle/sample_all.xml
+./qb doctor                                  # which tools are available
+./qb build courses/sample --all              # verify, write and check the sample course
+./qb preview courses/sample/output/*.xml     # read the questions as text
+./qb bundle courses/sample                   # one import file: courses/sample/bundle/sample_all.xml
+
+./qb new courses/stats --name "Introduction to Statistics"     # add --coding c,python for programming
+./qb add-topic courses/stats Probability --week week03         # --kind concepts | c | cpp | python
+# edit courses/stats/topics/probability.py: replace every [EXAMPLE] question, then
+./qb build courses/stats probability
 ```
 
-To import, open Question bank → Import in Moodle, choose "Moodle XML format", leave "Get category from file"
-checked, and upload the bundle. CodeRunner questions need the
-[CodeRunner](https://moodle.org/plugins/qtype_coderunner) plugin and a Jobe server.
-
-## Start your own course
-
-```bash
-$QB new courses/stats --name "Introduction to Statistics"          # add --coding c,python for programming
-$QB add-topic courses/stats Probability --week week03              # --kind concepts | c | cpp | python
-# edit courses/stats/topics/probability.py: replace every [EXAMPLE] question
-$QB build courses/stats probability
-```
-
-`course.toml` holds the settings (category, difficulty codes and split, tags, banned words, compiler flags,
-topics), and `COURSE.md` records the teacher's decisions. The templates list every option with a comment.
-
-### With Claude Code
-
-Open this folder in Claude Code. The skill in `.claude/skills/moodle-quiz-builder` is picked up
-automatically. Ask for what you need, for example *"Build a Moodle question bank for my Python course, weeks 1
-to 4"*. Claude follows the skill's workflow:
-
-1. **Intake**: it asks for the outline, topics, language, programming setup and conventions in one round
-   (`references/request-template.md` is a fill-in version).
-2. **Blueprint**: learning outcomes, question types and counts per topic. It waits for your approval.
-3. **One topic at a time**: it writes the module, builds and checks it, reviews it as a student would, then
-   stops for your review.
-
-To use the skill in other projects as well, link it into your user skills folder:
-`ln -s "$PWD/.claude/skills/moodle-quiz-builder" ~/.claude/skills/`.
+`course.toml` holds a course's settings (category, difficulty codes and split, tags, banned words, compiler
+flags, topics), and `COURSE.md` records the teacher's decisions. The templates list every option with a
+comment. The module API is described in `.claude/skills/moodle-quiz-builder/references/api.md`.
 
 ## Layout
 
 ```
-.claude/skills/moodle-quiz-builder/
-  SKILL.md            the skill: workflow, commands, rules
-  scripts/qb          command line (new, add-topic, build, check, stats, bundle, preview, sheet, doctor)
-  scripts/setup_tools.sh
-  qbank/              engine: builders and XML, cloze, checks, runners (c, cpp, python), pseudocode, flowcharts
-  templates/          course.toml, COURSE.md and one topic template per kind (concepts, c, cpp, python)
-  references/         question-writing rules, verified Moodle XML facts, module API, request template
+AGENTS.md, CLAUDE.md      instructions for the agent (CLAUDE.md imports AGENTS.md)
+qb                        shortcut for .claude/skills/moodle-quiz-builder/scripts/qb
+.claude/skills/
+  moodle-quiz-builder/    the main skill
+    SKILL.md              workflow, commands, rules
+    scripts/              qb (new, add-topic, build, check, stats, bundle, preview, sheet, extract, doctor)
+                          and setup_tools.sh
+    qbank/                engine: builders and XML, cloze, checks, runners (c, cpp, python), pseudocode,
+                          flowcharts, materials
+    templates/            course.toml, COURSE.md and one topic template per kind (concepts, c, cpp, python)
+    references/           question-writing rules, verified Moodle XML facts, module API, request template
+  moodle-xml-to-pdf/      skill: Moodle XML to a printable exam (PDF or Word), with or without answer key
 courses/
-  sample/             example course: 15 questions in 3 topics, with its built XML and bundle
-  <your courses>/     git-ignored (see below)
+  sample/                 example course: 15 questions in 3 topics, with its built XML and import file
+  <your courses>/         git-ignored (see below)
 shared/moodle-question-bank/
-  SKILL.md            the same method in one file, without the engine: Claude writes the XML itself
-                      (for Claude apps where you upload a skill, such as claude.ai)
+  SKILL.md                the same method in one file, without the engine: the agent writes the XML itself
+                          (for Claude apps where you upload a skill, such as claude.ai)
 ```
 
 ## The sample course
@@ -107,9 +119,9 @@ before installing anything.
 ## Your question banks stay private
 
 `.gitignore` excludes every folder in `courses/` except `courses/sample`, plus Moodle XML, GIFT and backup
-files anywhere else in the tree. Courses you create with `qb new courses/<id>` are never committed. Students
-should not find a graded quiz on GitHub. If you want to version a course, keep it in a separate private
-repository, or add a `!/courses/<id>/` line to `.gitignore`.
+files anywhere else in the tree. Courses you create with `qb new courses/<id>` are never committed, so
+students cannot find your quizzes on GitHub. To version a course, keep it in a separate private repository,
+or add a `!/courses/<id>/` line to `.gitignore` in your own private fork.
 
 ## Extending
 
@@ -118,6 +130,10 @@ rebuild the sample course into a scratch folder and compare checksums: the outpu
 unless the change is meant to alter it.
 
 ```bash
-$QB build courses/sample --all --out /tmp/qb-check && (cd /tmp/qb-check && sha256sum *.xml) \
-  | diff - <(cd courses/sample/output && sha256sum *.xml)
+./qb build courses/sample --all --out /tmp/qb-check && (cd /tmp/qb-check && sha256sum *.xml) \
+  | diff - <(cd courses/sample/output && sha256sum *.xml) && echo identical
 ```
+
+## License
+
+[MIT](LICENSE)

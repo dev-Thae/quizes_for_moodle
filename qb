@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Shortcut for the question-bank builder: ./qb <command> ... (see ./qb -h).
+# The real script is .claude/skills/moodle-quiz-builder/scripts/qb.
+exec "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.claude/skills/moodle-quiz-builder/scripts/qb" "$@"

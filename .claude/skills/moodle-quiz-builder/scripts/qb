@@ -1,7 +1,18 @@
 #!/usr/bin/env bash
 # qb: command line of the Moodle question-bank builder. Works from any folder (symlinks are followed).
-#   qb new | add-topic | build | check | stats | preview | sheet | doctor   (qb -h for details)
+#   qb new | add-topic | build | check | stats | bundle | preview | sheet | extract | doctor   (qb -h for details)
+# Needs Python 3.11+. QB_PYTHON picks the interpreter (default python3), e.g. QB_PYTHON=python3.12.
 SKILL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+PY="${QB_PYTHON:-python3}"
+if ! command -v "$PY" >/dev/null 2>&1; then
+    echo "qb needs Python 3.11 or newer, and '$PY' is not installed (set QB_PYTHON to another interpreter)." >&2
+    exit 2
+fi
+if ! "$PY" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
+    echo "qb needs Python 3.11 or newer; '$PY' is $("$PY" --version 2>&1)." >&2
+    echo "Install a newer Python and run qb with it, e.g. QB_PYTHON=python3.12 qb doctor" >&2
+    exit 2
+fi
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$SKILL_DIR${PYTHONPATH:+:$PYTHONPATH}"
-exec python3 -m qbank "$@"
+exec "$PY" -m qbank "$@"
