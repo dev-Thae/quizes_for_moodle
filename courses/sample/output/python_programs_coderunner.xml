@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="coderunner">
+    <name>
+      <text>PythonPrograms_M01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Write a program that reads one line of integers, separated by spaces, and prints how many of them are even.</p><p><strong>Input:</strong> one line with at least one integer; the integers may be negative or 0.</p><p><strong>Output:</strong> the number of even integers.</p><p>For example, the input <code>3 8 10 7</code> gives <code>2</code>.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Write a complete program that reads a line of numbers and counts the ones with a given property.</p><p>Split the line, convert each piece with <code>int()</code> and test <code>n % 2 == 0</code>.</p><ul><li>0 is even: 0 % 2 is 0.</li><li>input().split() gives strings; convert them before using %.</li><li>Print only the count, with no prompt text.</li></ul>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <coderunnertype>python3</coderunnertype>
+    <prototypetype>0</prototypetype>
+    <allornothing>1</allornothing>
+    <penaltyregime>0</penaltyregime>
+    <precheck>0</precheck>
+    <hidecheck>0</hidecheck>
+    <showsource>0</showsource>
+    <answerboxlines>18</answerboxlines>
+    <answerboxcolumns>100</answerboxcolumns>
+    <answerpreload></answerpreload>
+    <globalextra></globalextra>
+    <useace></useace>
+    <resultcolumns></resultcolumns>
+    <template></template>
+    <iscombinatortemplate></iscombinatortemplate>
+    <allowmultiplestdins></allowmultiplestdins>
+    <answer><![CDATA[nums = [int(x) for x in input().split()]
+count = 0
+for n in nums:
+    if n % 2 == 0:
+        count += 1
+print(count)
+]]></answer>
+    <validateonsave>1</validateonsave>
+    <testsplitterre></testsplitterre>
+    <language></language>
+    <acelang></acelang>
+    <sandbox></sandbox>
+    <grader></grader>
+    <cputimelimitsecs></cputimelimitsecs>
+    <memlimitmb></memlimitmb>
+    <sandboxparams></sandboxparams>
+    <templateparams></templateparams>
+    <hoisttemplateparams>1</hoisttemplateparams>
+    <extractcodefromjson>1</extractcodefromjson>
+    <templateparamslang>twig</templateparamslang>
+    <templateparamsevalpertry>0</templateparamsevalpertry>
+    <templateparamsevald>{}</templateparamsevald>
+    <twigall>0</twigall>
+    <uiplugin></uiplugin>
+    <uiparameters></uiparameters>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxfilesize>10240</maxfilesize>
+    <filenamesregex></filenamesregex>
+    <filenamesexplain></filenamesexplain>
+    <displayfeedback>1</displayfeedback>
+    <giveupallowed>0</giveupallowed>
+    <prototypeextra></prototypeextra>
+    <testcases>
+      <testcase testtype="0" useasexample="1" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[3 8 10 7
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[2]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="1" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[1 3 5
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[0]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[0
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[1]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[-4 -3 6
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[2]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[2 4 6 8 10 12 14 16 18 20 21
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[10]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[HIDE]]></text>
+      </display>
+    </testcase>
+    </testcases>
+    <tags>
+      <tag><text>PythonPrograms</text></tag>
+      <tag><text>week03</text></tag>
+      <tag><text>M</text></tag>
+    </tags>
+  </question>
+</quiz>

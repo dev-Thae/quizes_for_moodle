@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="coderunner">
+    <name>
+      <text>CPrograms_M01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Write a complete C program that converts a time from the 24-hour clock to the 12-hour clock.</p><p><strong>Input:</strong> the hours h (0 to 23) and the minutes m (0 to 59), separated by a space.</p><p><strong>Output:</strong> the hours without a leading zero, a colon, the minutes with two digits, a space and <code>AM</code> (h from 0 to 11) or <code>PM</code> (h from 12 to 23). Hour 0 is shown as 12 AM and hour 12 as 12 PM.</p><p>For example, the input <code>15 5</code> gives <code>3:05 PM</code>.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Write a complete program that reads input with scanf and prints a formatted result.</p><p>Use <code>hours % 12</code> for the hours and replace 0 by 12. Print the minutes with <code>%02d</code> so that 5 becomes 05.</p><ul><li>Midnight (hour 0) is 12 AM, not 0 AM.</li><li>Noon (hour 12) is already PM: compare with <code>hours &lt; 12</code>, not <code>hours &lt;= 12</code>.</li><li>Print nothing else: no prompts.</li></ul>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <coderunnertype>c_program</coderunnertype>
+    <prototypetype>0</prototypetype>
+    <allornothing>1</allornothing>
+    <penaltyregime>0</penaltyregime>
+    <precheck>0</precheck>
+    <hidecheck>0</hidecheck>
+    <showsource>0</showsource>
+    <answerboxlines>18</answerboxlines>
+    <answerboxcolumns>100</answerboxcolumns>
+    <answerpreload><![CDATA[#include <stdio.h>
+
+int main(void)
+{
+    
+    return 0;
+}
+]]></answerpreload>
+    <globalextra></globalextra>
+    <useace></useace>
+    <resultcolumns></resultcolumns>
+    <template></template>
+    <iscombinatortemplate></iscombinatortemplate>
+    <allowmultiplestdins></allowmultiplestdins>
+    <answer><![CDATA[#include <stdio.h>
+
+int main(void)
+{
+    int hours, minutes;
+    scanf("%d %d", &hours, &minutes);
+    int h12 = hours % 12;
+    if (h12 == 0)
+        h12 = 12;
+    printf("%d:%02d %s\n", h12, minutes, hours < 12 ? "AM" : "PM");
+    return 0;
+}
+]]></answer>
+    <validateonsave>1</validateonsave>
+    <testsplitterre></testsplitterre>
+    <language></language>
+    <acelang></acelang>
+    <sandbox></sandbox>
+    <grader></grader>
+    <cputimelimitsecs></cputimelimitsecs>
+    <memlimitmb></memlimitmb>
+    <sandboxparams></sandboxparams>
+    <templateparams></templateparams>
+    <hoisttemplateparams>1</hoisttemplateparams>
+    <extractcodefromjson>1</extractcodefromjson>
+    <templateparamslang>twig</templateparamslang>
+    <templateparamsevalpertry>0</templateparamsevalpertry>
+    <templateparamsevald>{}</templateparamsevald>
+    <twigall>0</twigall>
+    <uiplugin></uiplugin>
+    <uiparameters></uiparameters>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxfilesize>10240</maxfilesize>
+    <filenamesregex></filenamesregex>
+    <filenamesexplain></filenamesexplain>
+    <displayfeedback>1</displayfeedback>
+    <giveupallowed>0</giveupallowed>
+    <prototypeextra></prototypeextra>
+    <testcases>
+      <testcase testtype="0" useasexample="1" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[15 5
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[3:05 PM]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="1" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[0 30
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[12:30 AM]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[12 0
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[12:00 PM]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[9 45
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[9:45 AM]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[SHOW]]></text>
+      </display>
+    </testcase>
+      <testcase testtype="0" useasexample="0" hiderestiffail="0" mark="1.0000000" >
+      <testcode>
+                <text></text>
+      </testcode>
+      <stdin>
+                <text><![CDATA[23 59
+]]></text>
+      </stdin>
+      <expected>
+                <text><![CDATA[11:59 PM]]></text>
+      </expected>
+      <extra>
+                <text></text>
+      </extra>
+      <display>
+                <text><![CDATA[HIDE]]></text>
+      </display>
+    </testcase>
+    </testcases>
+    <tags>
+      <tag><text>CPrograms</text></tag>
+      <tag><text>week02</text></tag>
+      <tag><text>M</text></tag>
+    </tags>
+  </question>
+</quiz>

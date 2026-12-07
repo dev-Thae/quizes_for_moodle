@@ -1,0 +1,29 @@
+# Question banks stay private. Every course folder is ignored except the sample course, which ships with
+# the framework as a working example. Create your own with `qb new courses/<id>`: it is ignored automatically.
+/courses/*
+!/courses/sample/
+
+# Built or exported question files anywhere else in the tree (Moodle XML, GIFT, course backups)
+*.xml
+!/courses/sample/**/*.xml
+*.gift
+*.mbz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Claude Code: personal settings and local leftovers
+.claude/settings.local.json
+.claude/archive/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

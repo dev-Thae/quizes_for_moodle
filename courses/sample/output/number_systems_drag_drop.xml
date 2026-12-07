@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="ddwtos">
+    <name>
+      <text>NumberSystems_K02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Complete the sentences.</p><p>A [[1]] is one binary digit, 0 or 1. A group of 8 of them is a [[2]], and half of that group, 4 binary digits, is a [[3]].</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Use the terms bit, nibble and byte correctly.</p><p>bit = one binary digit; nibble = 4 bits (one hexadecimal digit); byte = 8 bits, which can hold 2<sup>8</sup> = 256 different values.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>A bit is one binary digit, a nibble is 4 bits and a byte is 8 bits.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Start from the smallest unit, one binary digit, and build up: 4 of them, then 8 of them.</p><ul><li><code>word</code>: A word is the unit of data a processor handles at once; its size depends on the machine (often 32 or 64 bits), so it is not a fixed group of 8 or 4.</li></ul>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Start from the smallest unit, one binary digit, and build up: 4 of them, then 8 of them.</p><ul><li><code>word</code>: A word is the unit of data a processor handles at once; its size depends on the machine (often 32 or 64 bits), so it is not a fixed group of 8 or 4.</li></ul>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <dragbox>
+      <text>bit</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>byte</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>nibble</text>
+      <group>1</group>
+    </dragbox>
+    <dragbox>
+      <text>word</text>
+      <group>1</group>
+    </dragbox>
+    <tags>
+      <tag><text>NumberSystems</text></tag>
+      <tag><text>week01</text></tag>
+      <tag><text>K</text></tag>
+      <tag><text>terminology</text></tag>
+    </tags>
+  </question>
+</quiz>

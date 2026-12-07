@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>PythonPrograms_T02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>What does this program print?</p><pre><code>print("2,4,,8".split(","))</code></pre>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Predict the result of mixing text and numbers, and of splitting text.</p><p><code>s.split(sep)</code> returns the pieces between the separators, as strings. Two separators side by side give an empty piece.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text></text>
+    </incorrectfeedback>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>['2', '4', '', '8']</code>]]></text>
+      <feedback format="html">
+        <text><![CDATA[split(",") cuts at every comma. Between the two commas there is nothing, so one item is the empty string ''.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>['2', '4', '8']</code>]]></text>
+      <feedback format="html">
+        <text><![CDATA[Only split() with no argument drops empty items, and it splits at whitespace. split(",") keeps the empty string between two commas.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>[2, 4, '', 8]</code>]]></text>
+      <feedback format="html">
+        <text><![CDATA[split() never converts: every item is a str, so the numbers keep their quotes.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>['2', ',', '4', ',', ',', '8']</code>]]></text>
+      <feedback format="html">
+        <text><![CDATA[The separator is removed: it marks where to cut, and it is not an item of the result.]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag><text>PythonPrograms</text></tag>
+      <tag><text>week03</text></tag>
+      <tag><text>T</text></tag>
+    </tags>
+  </question>
+</quiz>

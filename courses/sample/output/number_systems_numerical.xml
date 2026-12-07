@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="numerical">
+    <name>
+      <text>NumberSystems_T01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>What is the largest value that an unsigned binary number with 6 bits can hold? Enter the decimal number only.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Work out the range of values that a given number of bits can hold.</p><p>With n bits the unsigned values run from 0 to 2<sup>n</sup> − 1. For n = 6: 0 to 63.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[63]]></text>
+      <feedback format="html">
+        <text><![CDATA[All 6 bits set: 111111<sub>2</sub> = 32 + 16 + 8 + 4 + 2 + 1 = 63, which is 2<sup>6</sup> − 1.]]></text>
+      </feedback>
+      <tolerance>0</tolerance>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[64]]></text>
+      <feedback format="html">
+        <text><![CDATA[6 bits can hold 2<sup>6</sup> = 64 different values, but they start at 0, so the largest one is 63.]]></text>
+      </feedback>
+      <tolerance>0</tolerance>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[32]]></text>
+      <feedback format="html">
+        <text><![CDATA[32 is the place value of the leftmost bit alone. The largest value has every bit set to 1.]]></text>
+      </feedback>
+      <tolerance>0</tolerance>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[*]]></text>
+      <feedback format="html">
+        <text><![CDATA[Set all 6 bits to 1 and add up their place values.]]></text>
+      </feedback>
+      <tolerance>0</tolerance>
+    </answer>
+    <unitgradingtype>0</unitgradingtype>
+    <unitpenalty>0.1000000</unitpenalty>
+    <showunits>3</showunits>
+    <unitsleft>0</unitsleft>
+    <tags>
+      <tag><text>NumberSystems</text></tag>
+      <tag><text>week01</text></tag>
+      <tag><text>T</text></tag>
+    </tags>
+  </question>
+</quiz>

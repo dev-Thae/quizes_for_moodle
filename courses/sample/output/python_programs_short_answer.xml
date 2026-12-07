@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="shortanswer">
+    <name>
+      <text>PythonPrograms_K01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Which built-in Python function returns the number of items in a list, for example 3 for <code>[3, 1, 4]</code>? Type the name of the function only, without parentheses.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Name the built-in functions that work on lists.</p><p><code>len()</code> works on every collection: lists, strings, dictionaries and more.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <usecase>0</usecase>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[len]]></text>
+      <feedback format="html">
+        <text><![CDATA[len(x) gives the number of items in x: len([3, 1, 4]) is 3.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text><![CDATA[len()]]></text>
+      <feedback format="html">
+        <text><![CDATA[Yes: the function is len, as in len([3, 1, 4]).]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[size]]></text>
+      <feedback format="html">
+        <text><![CDATA[Python has no built-in size(); calling it raises NameError. The function is len.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[length]]></text>
+      <feedback format="html">
+        <text><![CDATA[Python has no built-in length(); the name is shortened to len.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[count]]></text>
+      <feedback format="html">
+        <text><![CDATA[count is a list method that counts one value: [3, 1, 4, 1].count(1) is 2. The number of items is len.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="moodle_auto_format">
+      <text><![CDATA[*]]></text>
+      <feedback format="html">
+        <text><![CDATA[It is a three-letter built-in function: try it on [3, 1, 4] in the Python shell.]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag><text>PythonPrograms</text></tag>
+      <tag><text>week03</text></tag>
+      <tag><text>K</text></tag>
+      <tag><text>terminology</text></tag>
+    </tags>
+  </question>
+</quiz>

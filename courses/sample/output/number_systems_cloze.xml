@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="cloze">
+    <name>
+      <text>NumberSystems_M01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Convert 44 to binary by dividing by 2 again and again and writing down the remainders.</p><p>44 in binary, without leading zeros, is {1:SA:=101100#Reading the remainders from the last one to the first gives 101100: 32 + 8 + 4 = 44.~001101#These are the remainders in the order you found them. The first remainder is the rightmost bit, so read them from the last to the first.~1101#This is the remainders in the order found, with the zeros in front dropped. Read them from the last to the first.~*#Divide 44 by 2 until you reach 0, then read the remainders from the last to the first.}.</p><p>Written this way it has {1:NUMERICAL:=6:0#2<sup>5</sup> = 32 ≤ 44 < 64 = 2<sup>6</sup>, so 6 bits are needed.~5:0#5 bits reach only 2<sup>5</sup> − 1 = 31, which is less than 44.~*#Count the digits of the binary number.} bits.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Convert numbers between binary, decimal and hexadecimal.</p><p>44 ÷ 2 = 22 r 0, 22 ÷ 2 = 11 r 0, 11 ÷ 2 = 5 r 1, 5 ÷ 2 = 2 r 1, 2 ÷ 2 = 1 r 0, 1 ÷ 2 = 0 r 1. Read upwards: 101100<sub>2</sub>.</p>]]></text>
+    </generalfeedback>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <tags>
+      <tag><text>NumberSystems</text></tag>
+      <tag><text>week01</text></tag>
+      <tag><text>M</text></tag>
+    </tags>
+  </question>
+</quiz>

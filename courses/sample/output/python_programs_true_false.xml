@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="truefalse">
+    <name>
+      <text>PythonPrograms_K02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>This program prints 7.</p><pre><code>x = "3"
+print(x + 4)</code></pre>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Predict the result of mixing text and numbers, and of splitting text.</p><p>Convert explicitly: <code>int(x) + 4</code> gives 7, and <code>x + str(4)</code> gives the text 34.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <answer fraction="0" format="moodle_auto_format">
+      <text>true</text>
+      <feedback format="html">
+        <text><![CDATA[x holds the text "3", not the number 3. Python does not convert between text and numbers on its own, so str + int raises a TypeError.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>false</text>
+      <feedback format="html">
+        <text><![CDATA[Right: "3" + 4 mixes a str and an int, and the program stops with a TypeError. int(x) + 4 would print 7.]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag><text>PythonPrograms</text></tag>
+      <tag><text>week03</text></tag>
+      <tag><text>K</text></tag>
+    </tags>
+  </question>
+</quiz>

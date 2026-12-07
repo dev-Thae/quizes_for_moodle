@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="matching">
+    <name>
+      <text>NumberSystems_T02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Match each hexadecimal number with its decimal value.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Convert numbers between binary, decimal and hexadecimal.</p><p>In base 16 each place is worth 16 times the place to its right, and the digits A to F stand for 10 to 15. So 1F = 1×16 + 15 = 31 and FF = 15×16 + 15 = 255.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>true</shuffleanswers>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Each hexadecimal place is worth 16 times the one to its right.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Hexadecimal 10 is not ten: it is 1×16 + 0 = 16. Ten is the single digit A.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Hexadecimal 10 is not ten: it is 1×16 + 0 = 16. Ten is the single digit A.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <subquestion format="html">
+      <text><![CDATA[<code>1F</code>]]></text>
+      <answer>
+        <text><![CDATA[31]]></text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<code>10</code>]]></text>
+      <answer>
+        <text><![CDATA[16]]></text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<code>A</code>]]></text>
+      <answer>
+        <text><![CDATA[10]]></text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text><![CDATA[<code>FF</code>]]></text>
+      <answer>
+        <text><![CDATA[255]]></text>
+      </answer>
+    </subquestion>
+    <subquestion format="html">
+      <text></text>
+      <answer>
+        <text><![CDATA[15]]></text>
+      </answer>
+    </subquestion>
+    <tags>
+      <tag><text>NumberSystems</text></tag>
+      <tag><text>week01</text></tag>
+      <tag><text>T</text></tag>
+    </tags>
+  </question>
+</quiz>

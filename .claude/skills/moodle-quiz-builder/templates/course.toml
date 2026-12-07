@@ -1,0 +1,80 @@
+# Course settings for the Moodle question-bank builder (qb). A key that is left out takes the value shown here;
+# only the [[topics]] keys prefix and file are required.
+# Course-specific decisions (audience, notation, scope limits, status) go in COURSE.md next to this file.
+
+[course]
+id = {{ID}}  # short id, used in messages only
+name = {{NAME}}
+category = "$course$/top/General"    # Moodle category; it is the first "question" in every file
+max_questions_per_file = 10          # files are split evenly above this (topic_type_1.xml, _2, ...)
+max_file_mb = 1.5                    # many Moodle sites refuse uploads over 2 MB; images make files big
+penalty = 0                          # penalty per wrong try (0 for ungraded self-study, e.g. 0.3333333 otherwise)
+
+[difficulty]
+# Question names are <TopicPrefix>_<code><NN>, e.g. Fractions_K03. The codes hide the difficulty from
+# students (here K = easy, T = medium, M = hard); difficulty words never appear in the questions.
+codes = ["K", "T", "M"]
+split_percent = [40, 40, 20]         # target share of each code per topic (build/stats warn if it is off)
+tolerance = 0                        # allowed deviation in questions per code before the warning
+
+# [marks]                            # default mark per code, for graded exams; a code left out gets 1.
+# K = 1.5                            # Cloze questions ignore this: each blank is worth 1, so a question
+# T = 3                              # with 6 blanks is worth 6.
+
+[tags]
+week = true                          # add each topic's week (e.g. "week03") as a tag
+terminology = "terminology"          # extra tag on terminology questions (term=True in the builders)
+terminology_share = [25, 30]         # target percent of terminology questions per topic; [] = no target
+
+[style]
+default_banned_words = true          # easy, hard, simple, basic, advanced, tricky, level, ... (English)
+banned_words = []                    # more words to refuse, e.g. for a course taught in another language
+# allowed_words = { BinaryTree = ["level", "levels"] }   # banned words that are subject terms in one topic
+outcome_label = "Learning outcome:"  # general feedback starts with this label
+# empty_feedback = ["Correct", "Right", "Well done", "Wrong", "Incorrect"]   # refused as whole feedback
+# banned_option_phrases = ["all of the above", "none of the above"]
+#
+# A course taught in Turkish, for example:
+#   default_banned_words = false
+#   banned_words = ["kolay", "kolayca", "zor", "basit", "basitçe", "seviye", "düzey", "ileri düzey"]
+#   outcome_label = "Öğrenme çıktısı:"
+#   empty_feedback = ["Doğru", "Yanlış", "Tebrikler"]
+#   banned_option_phrases = ["yukarıdakilerin hepsi", "yukarıdakilerin hiçbiri"]
+
+[coding]
+# Programming languages with CodeRunner questions and runnable answer keys. [] = no programming questions.
+# Built-in runners: "c" (gcc, needs `bash scripts/setup_tools.sh c`), "cpp" (g++, `setup_tools.sh cpp`) and
+# "python" (the Python running qb).
+languages = {{LANGUAGES}}
+
+# [coding.c]
+# prototype = "c_program"                                   # CodeRunner question type
+# verify_flags = ["-std=c11", "-pedantic", "-Wall", "-Wextra"]   # strict local check of every snippet
+# jobe_flags = ["-Wall", "-Werror", "-std=c99", "-x", "c"]       # how the Jobe server compiles C
+# link_flags = ["-lm"]                                       # after the source file (math.h snippets)
+# extra_prototypes = ["c_function"]                          # functions only; tests carry testcode
+# skeleton = "#include <stdio.h>\n\nint main(void)\n{\n    \n    return 0;\n}\n"   # preloaded answer box
+
+# [coding.cpp]
+# prototype = "cpp_program"                                  # whole programs; cpp_function for classes/functions
+# extra_prototypes = ["cpp_function"]
+# verify_flags = ["-std=c++17", "-pedantic", "-Wall", "-Wextra"]
+# jobe_flags = ["-Wall", "-Werror", "-std=c++17"]
+# sandboxparams = '{"compileargs": ["-Wall", "-Werror", "-std=c++17"]}'   # sent to Jobe with every question
+
+# [coding.python]
+# prototype = "python3"
+# skeleton = ""
+
+# ------------------------------------------------------------------------------------------------ topics
+# One [[topics]] block per topic, in teaching order. `qb add-topic` appends these for you.
+#   prefix: question-name prefix and topic tag (letters/digits, e.g. "IfElse")
+#   file:   file prefix of the XML files and name of the module topics/<file>.py (e.g. "if_else")
+#   week:   week tag (optional)
+#   out:    output folder, relative to this file (default "output")
+#
+# [[topics]]
+# prefix = "Fractions"
+# file = "fractions"
+# week = "week01"
+# out = "output"

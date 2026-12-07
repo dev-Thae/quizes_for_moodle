@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="truefalse">
+    <name>
+      <text>CPrograms_K02</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>This program compiles without errors.</p><pre><code>1  #include &lt;stdio.h&gt;
+2  
+3  int main(void)
+4  {
+5      const double rate = 0.18;
+6      rate = 0.20;
+7      printf("%.2f\n", rate);
+8      return 0;
+9  }</code></pre>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Name the parts of a C declaration and recognize a write to a const variable.</p><p><code>const</code> makes a variable read-only after its initialization. Remove <code>const</code> if the value has to change, or give the new value a new variable.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <answer fraction="0" format="moodle_auto_format">
+      <text>true</text>
+      <feedback format="html">
+        <text><![CDATA[rate is declared const on line 5, so line 6 may not assign to it. gcc stops with "assignment of read-only variable 'rate'".]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>false</text>
+      <feedback format="html">
+        <text><![CDATA[Right: a const variable gets its value once, in its declaration. The assignment on line 6 is a compile error.]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag><text>CPrograms</text></tag>
+      <tag><text>week02</text></tag>
+      <tag><text>K</text></tag>
+    </tags>
+  </question>
+</quiz>

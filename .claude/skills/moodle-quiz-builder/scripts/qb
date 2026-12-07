@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# qb: command line of the Moodle question-bank builder. Works from any folder (symlinks are followed).
+#   qb new | add-topic | build | check | stats | preview | sheet | doctor   (qb -h for details)
+SKILL_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$SKILL_DIR${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m qbank "$@"

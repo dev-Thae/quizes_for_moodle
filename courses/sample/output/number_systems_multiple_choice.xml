@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="multichoice">
+    <name>
+      <text>NumberSystems_K01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>What is the binary number 1011<sub>2</sub> in decimal?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Convert numbers between binary, decimal and hexadecimal.</p><p>1011<sub>2</sub> = 1×2<sup>3</sup> + 0×2<sup>2</sup> + 1×2<sup>1</sup> + 1×2<sup>0</sup> = 8 + 0 + 2 + 1 = 11.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html">
+      <text></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text></text>
+    </incorrectfeedback>
+    <answer fraction="100" format="html">
+      <text><![CDATA[11]]></text>
+      <feedback format="html">
+        <text><![CDATA[The place values from the right are 1, 2, 4 and 8: 1×8 + 0×4 + 1×2 + 1×1 = 11.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[13]]></text>
+      <feedback format="html">
+        <text><![CDATA[This gives the leftmost bit the place value 1. The rightmost bit is the one worth 1 (2<sup>0</sup>); the place values grow to the left.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[22]]></text>
+      <feedback format="html">
+        <text><![CDATA[This starts the place values at 2. The rightmost bit is worth 2<sup>0</sup> = 1, so the result is half of this.]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[1011]]></text>
+      <feedback format="html">
+        <text><![CDATA[This reads the digits as a decimal number. In base 2 each place is worth twice the place to its right, not ten times.]]></text>
+      </feedback>
+    </answer>
+    <tags>
+      <tag><text>NumberSystems</text></tag>
+      <tag><text>week01</text></tag>
+      <tag><text>K</text></tag>
+    </tags>
+  </question>
+</quiz>

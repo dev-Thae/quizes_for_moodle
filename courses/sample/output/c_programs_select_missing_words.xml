@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category>
+      <text>$course$/top/General</text>
+    </category>
+    <info format="html">
+      <text></text>
+    </info>
+    <idnumber></idnumber>
+  </question>
+  <question type="gapselect">
+    <name>
+      <text>CPrograms_T01</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Look at the declaration <code>int count = 0;</code></p><p><code>count</code> is the [[1]], <code>int</code> is the [[2]] and <code>0</code> is the [[3]].</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Learning outcome:</strong> Name the parts of a C declaration and recognize a write to a const variable.</p><p>An identifier is a name the programmer chooses. A keyword is a word reserved by C, such as <code>int</code>, <code>while</code> or <code>return</code>, and cannot be used as a name. The initializer is the value after <code>=</code> that the variable starts with.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <shuffleanswers>1</shuffleanswers>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>count is a name you chose, int is reserved by C, and 0 is the starting value.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Ask of each part: did the programmer choose it, is it reserved by C, or is it the starting value?</p><ul><li><code>operator</code>: An operator such as + or * combines values. None of count, int and 0 is an operator.</li></ul>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Ask of each part: did the programmer choose it, is it reserved by C, or is it the starting value?</p><ul><li><code>operator</code>: An operator such as + or * combines values. None of count, int and 0 is an operator.</li></ul>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <selectoption>
+      <text>identifier</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>keyword</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>initializer</text>
+      <group>1</group>
+    </selectoption>
+    <selectoption>
+      <text>operator</text>
+      <group>1</group>
+    </selectoption>
+    <tags>
+      <tag><text>CPrograms</text></tag>
+      <tag><text>week02</text></tag>
+      <tag><text>T</text></tag>
+      <tag><text>terminology</text></tag>
+    </tags>
+  </question>
+</quiz>
